@@ -9,6 +9,7 @@ Implemente `GET /api/v2/processos/numero_cnj/{numero}` em cima das funções ant
 - [ ] As duas formas do CNJ retornam `200` e o [JSON de leitura](../contrato.md#leitura) na ordem esperada.
 - [ ] Número inválido retorna `400` e número ausente retorna `404`, com os respectivos corpos do contrato.
 - [ ] Um processo só com diário retorna `200`, inclui o diário e usa `vara_origem` em `unidade_origem`.
+- [ ] Quando a primeira fonte da lista difere do principal gravado, `unidade_origem` vem da capa da primeira fonte.
 - [ ] O teste HTTP usa um SQLite descartável e `GET /health` continua passando.
 
 ## Teste primeiro

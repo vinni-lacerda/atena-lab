@@ -31,7 +31,20 @@ O CNJ entra em formato `NNNNNNN-DD.AAAA.J.TR.OOOO` ou com 20 dígitos ASCII. Gua
 
 ## Lista de fontes na leitura
 
-Retorne todos os vínculos ativos. Fontes `TRIBUNAL` aparecem por grau crescente, seguidas por `DIARIO_OFICIAL`. Para o laboratório, aplique aos empates entre tribunais a mesma precedência entre capa, data e ID da seleção do principal. Entre diários, use data crescente com nulos por último e menor ID em caso de empate. A precedência exata entre capa e data na API de referência ainda precisa de confirmação.
+Retorne todos os vínculos ativos. A ordem segue a API de referência e **não é igual à da seleção do principal**.
+
+1. Fontes `TRIBUNAL` aparecem por grau crescente, seguidas por `DIARIO_OFICIAL`.
+2. Entre tribunais no grau 1, uma capa completa vence uma incompleta, qualquer que seja a data. Capa completa tem o mesmo significado da seleção do principal.
+3. Nos demais empates, use a data de início crescente em todos os graus e também entre diários. Uma data nula fica **antes** das datas conhecidas.
+4. No empate final, o laboratório usa o menor ID do vínculo.
+
+| Empate no grau 1 | Principal na ingestão | Lista na leitura |
+| --- | --- | --- |
+| Capa completa | Vence a data | Vence a data |
+| Data de início | Mais recente primeiro | Mais antiga primeiro |
+| Data nula | Por último | Primeiro |
+
+Por isso, a primeira fonte da lista pode ser diferente do vínculo gravado em `processo_fonte_principal_id`.
 
 ## Exemplo fictício
 
@@ -61,7 +74,7 @@ No exemplo, todos os vínculos estão ativos, sem arquivamento e ligados ao TJSP
 }
 ```
 
-Use a unidade da capa do principal quando preenchida e `vara_origem` nos outros casos. Um CNJ de formato inválido retorna `400` com `{"erro": "cnj_invalido"}`. Um CNJ bem formado e ausente retorna `404` com `{"erro": "processo_nao_encontrado"}`.
+Em `unidade_origem`, use a unidade da capa da primeira fonte da lista quando preenchida e `vara_origem` nos outros casos. A leitura não consulta `processo_fonte_principal_id`. Um CNJ de formato inválido retorna `400` com `{"erro": "cnj_invalido"}`. Um CNJ bem formado e ausente retorna `404` com `{"erro": "processo_nao_encontrado"}`.
 
 ### Ingestão
 
