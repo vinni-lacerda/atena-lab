@@ -2,7 +2,7 @@
 
 **Ordem 07 · Depois de Expor a leitura por número CNJ**
 
-Crie um provedor em memória que devolva os dados do exemplo por CNJ. Implemente a sincronização como uma operação que abra uma transação, grave ou atualize os registros e recalcule o principal antes do commit. Teste o serviço diretamente antes de expor o POST.
+Crie um provedor em memória que devolva os dados do exemplo por CNJ. Implemente a sincronização como uma função assíncrona que abra uma transação, grave ou atualize os registros e recalcule o principal antes do commit. Teste o serviço diretamente antes de expor o POST.
 
 ## Critérios de aceite
 
@@ -14,4 +14,4 @@ Crie um provedor em memória que devolva os dados do exemplo por CNJ. Implemente
 
 ## Teste primeiro
 
-Sincronize o mesmo processo duas vezes e consulte os IDs e as quantidades após cada execução. Depois force um erro no último passo. Quais gravações devem usar a mesma conexão para o rollback cobrir toda a operação?
+Sincronize o mesmo processo duas vezes e consulte os IDs e as quantidades após cada execução. Depois force um erro no último passo. Quais gravações devem usar a mesma `AsyncSession` para o rollback cobrir toda a operação? Qual é a diferença entre `flush` e `commit`?

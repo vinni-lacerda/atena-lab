@@ -2,7 +2,7 @@
 
 **Ordem 06 · Depois de Ordenar fontes para a consulta**
 
-Implemente `GET /api/v2/processos/numero_cnj/{numero}` em cima das funções anteriores. Disponibilize a aplicação com um caminho de banco configurável por `ATENA_LAB_DB`, usando `data/atena.sqlite3` como padrão local. Documente como criar e preencher o banco de exemplo para tentar a rota antes da chegada da ingestão.
+Implemente `GET /api/v2/processos/numero_cnj/{numero}` em cima das funções anteriores. Declare o JSON de resposta com models do Pydantic e entregue a sessão à rota com `Depends`. Disponibilize a aplicação com um caminho de banco configurável por `ATENA_LAB_DB`, usando `data/atena.sqlite3` como padrão local. Documente como criar e preencher o banco de exemplo para tentar a rota antes da chegada da ingestão.
 
 ## Critérios de aceite
 
@@ -14,4 +14,4 @@ Implemente `GET /api/v2/processos/numero_cnj/{numero}` em cima das funções ant
 
 ## Teste primeiro
 
-Estenda os testes da aplicação WSGI com um banco temporário já populado. Como a requisição de teste encontra o mesmo banco usado para cadastrar a fixture?
+Estenda `tests/test_api.py` com um banco temporário já populado, usando a fixture `client`. Como a requisição de teste encontra o mesmo banco usado para cadastrar a fixture?

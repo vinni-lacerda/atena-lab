@@ -1,6 +1,6 @@
 # Fluxo e contrato do laboratório
 
-O mesmo SQLite é usado pela ingestão e pela leitura. O provedor fictício fornece dados em memória. O ponto de partida é a descrição do fluxo recebida da equipe, com regras explícitas para os casos em que o laboratório precisa de um resultado determinístico.
+O mesmo SQLite é usado pela ingestão e pela leitura, por meio do SQLAlchemy assíncrono. O provedor fictício fornece dados em memória. O ponto de partida é a descrição do fluxo recebida da equipe, com regras explícitas para os casos em que o laboratório precisa de um resultado determinístico.
 
 ```mermaid
 flowchart LR
@@ -20,7 +20,7 @@ flowchart LR
 - `capa` pertence a um vínculo e tem `assunto_principal_id`, `valor_causa_centavos` e `unidade`. Cada vínculo tem até uma capa. Um inteiro em centavos é a representação escolhida para o valor no SQLite.
 - Use datas no formato `AAAA-MM-DD` para `data_inicio`. `deleted_at` preenchido indica exclusão lógica. Vínculos arquivados continuam ativos enquanto `deleted_at` for nulo.
 
-O CNJ entra em formato `NNNNNNN-DD.AAAA.J.TR.OOOO` ou com 20 dígitos ASCII. Guarde o formato com pontuação. Para o exemplo, o segmento `8.26` identifica o TJSP. O laboratório valida o formato. O provedor fornece o sistema da fonte e a vara de origem.
+O CNJ entra em formato `NNNNNNN-DD.AAAA.J.TR.OOOO` ou com 20 dígitos ASCII. Guarde o formato com pontuação. Para o exemplo, o segmento `8.26` identifica o TJSP. O laboratório valida o formato com expressão regular. O provedor fornece o sistema da fonte e a vara de origem.
 
 ## Fonte principal na ingestão
 
@@ -45,6 +45,13 @@ Retorne todos os vínculos ativos. A ordem segue a API de referência e **não �
 | Data nula | Por último | Primeiro |
 
 Por isso, a primeira fonte da lista pode ser diferente do vínculo gravado em `processo_fonte_principal_id`.
+
+## Erros HTTP
+
+Todo erro responde com um JSON no formato `{"erro": "codigo"}`. A base já faz essa conversão em `atena_lab/api.py`.
+
+- Em uma rota, `raise HTTPException(status_code=404, detail="processo_nao_encontrado")` produz `404` com `{"erro": "processo_nao_encontrado"}`.
+- Quando a validação do FastAPI ou do Pydantic falha, a resposta é `400` com `{"erro": "entrada_invalida"}`. O padrão do FastAPI seria `422`.
 
 ## Exemplo fictício
 

@@ -2,7 +2,7 @@
 
 **Ordem 04 · Depois de Consultar fontes e capas de um processo**
 
-Implemente a [regra de seleção](../contrato.md#fonte-principal-na-ingestão) e persista o ID do vínculo vencedor no processo. Teste a decisão com cenários pequenos e a gravação consultando o SQLite depois da seleção.
+Implemente a [regra de seleção](../contrato.md#fonte-principal-na-ingestão) e persista o ID do vínculo vencedor no processo. Teste a decisão com cenários pequenos e a gravação consultando o SQLite em uma nova sessão depois da seleção.
 
 ## Critérios de aceite
 
