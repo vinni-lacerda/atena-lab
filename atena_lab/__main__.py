@@ -1,7 +1,8 @@
 import argparse
-from wsgiref.simple_server import make_server
 
-from atena_lab.http import application
+import uvicorn
+
+from atena_lab.api import app
 
 
 def main() -> None:
@@ -9,9 +10,7 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8010)
     args = parser.parse_args()
 
-    with make_server("127.0.0.1", args.port, application) as server:
-        print(f"Atena Lab em http://127.0.0.1:{server.server_port}", flush=True)
-        server.serve_forever()
+    uvicorn.run(app, host="127.0.0.1", port=args.port)
 
 
 if __name__ == "__main__":
